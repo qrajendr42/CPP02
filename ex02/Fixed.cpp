@@ -114,7 +114,7 @@ Fixed Fixed::operator/(const Fixed &other) const
     return (this->toFloat() / other.toFloat());
 }
 
-Fixed Fixed::operator++()
+Fixed& Fixed::operator++()
 {
     this->_value++;
     return (*this);
@@ -123,12 +123,12 @@ Fixed Fixed::operator++()
 Fixed Fixed::operator++(int)
 {
     Fixed   tmp = *this;
-
+    
     ++this->_value;
     return (tmp);
 }
 
-Fixed Fixed::operator--()
+Fixed& Fixed::operator--()
 {
     this->_value--;
     return (*this);
